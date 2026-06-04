@@ -1,0 +1,208 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.site{font-family:'DM Sans',sans-serif;color:var(--color-text-primary);background:var(--color-background-tertiary);width:100%}
+.demo-banner{background:#FEF3C7;border-bottom:1px solid #F59E0B;padding:7px 1rem;text-align:center;font-size:12px;color:#92400E;font-weight:500}
+.nav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:54px;position:sticky;top:0;z-index:10}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:17px;letter-spacing:0.5px;color:var(--color-text-primary)}
+.logo span{color:#B5487A}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:13px;color:var(--color-text-secondary);text-decoration:none}
+.nav-cta{background:#B5487A;color:#fff !important;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500;text-decoration:none}
+.hero{background:linear-gradient(160deg,#3D1A2E 0%,#7A2F5A 55%,#B5487A 100%);padding:4rem 2rem 3.5rem;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-40px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.hero::after{content:'';position:absolute;bottom:-50px;left:20%;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.03)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1.25rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;line-height:1.18;margin-bottom:1rem;max-width:500px}
+.hero h1 em{font-style:italic;color:#F4A7CC}
+.hero p{font-size:14px;font-weight:300;line-height:1.75;max-width:460px;opacity:0.88;margin-bottom:2rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:#fff;color:#7A2F5A;padding:11px 24px;border-radius:24px;font-size:13px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-outline{background:transparent;color:#fff;padding:10px 24px;border-radius:24px;font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,0.45);cursor:pointer;font-family:'DM Sans',sans-serif}
+.stats-bar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:1.25rem 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-item{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#B5487A}
+.stat-label{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.section{padding:2.5rem 2rem;background:var(--color-background-primary)}
+.section-alt{padding:2.5rem 2rem;background:var(--color-background-tertiary)}
+.section-tag{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:#B5487A;margin-bottom:0.4rem}
+.section-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:0.5rem;line-height:1.25}
+.section-sub{font-size:14px;color:var(--color-text-secondary);line-height:1.7;max-width:480px;margin-bottom:1.75rem}
+.formations-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.formation-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1rem;transition:border-color 0.2s}
+.formation-card:hover{border-color:#B5487A}
+.form-icon{width:44px;height:44px;border-radius:12px;background:#FBEAF0;display:flex;align-items:center;justify-content:center;margin-bottom:0.75rem;font-size:22px;color:#B5487A}
+.formation-card h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:5px}
+.formation-card p{font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:8px}
+.duration-badge{display:inline-block;background:#FBEAF0;color:#B5487A;font-size:11px;padding:3px 10px;border-radius:12px;font-weight:500}
+.temoignages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:1.5rem}
+.temoignage-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.stars{color:#B5487A;font-size:14px;margin-bottom:8px}
+.temoignage-card p{font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:12px;font-style:italic}
+.avatar-row{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#FBEAF0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#B5487A;flex-shrink:0}
+.avatar-row strong{font-size:13px;font-weight:500;display:block}
+.avatar-row span{font-size:11px;color:var(--color-text-secondary)}
+.inscription-section{background:linear-gradient(135deg,#3D1A2E 0%,#7A2F5A 100%);margin:0 2rem 2rem;border-radius:16px;padding:2rem;color:#fff;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.inscription-text h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.inscription-text p{font-size:13px;opacity:0.75;line-height:1.6;max-width:300px}
+.inscription-form{flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px}
+.inscription-form input,.inscription-form select{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;padding:10px 14px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none}
+.inscription-form input::placeholder{color:rgba(255,255,255,0.45)}
+.inscription-form select option{background:#3D1A2E}
+.inscription-form button{background:#B5487A;color:#fff;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer}
+.contact-bar{background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);padding:1.25rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+.contact-item{display:flex;align-items:center;gap:10px}
+.contact-icon{width:36px;height:36px;border-radius:8px;background:#FBEAF0;display:flex;align-items:center;justify-content:center;font-size:18px;color:#B5487A;flex-shrink:0}
+.contact-item p{font-size:11px;color:var(--color-text-secondary)}
+.contact-item strong{font-size:13px;font-weight:500;display:block}
+.footer{background:#3D1A2E;color:rgba(255,255,255,0.5);text-align:center;padding:1rem 2rem;font-size:11px}
+.footer strong{color:rgba(255,255,255,0.85)}
+</style>
+
+<div class="site">
+  <div class="demo-banner">Aperçu démo — Fantaisika, Nails and Beauty Academy</div>
+
+  <nav class="nav">
+    <div class="logo">Fantaisika <span>Academy</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Formations</a></li>
+      <li><a href="#">À propos</a></li>
+      <li><a href="#">Diplômées</a></li>
+      <li><a href="#" class="nav-cta">S'inscrire</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">École de beauté · Dakar · Depuis 2015</div>
+    <h1>Devenez une <em>professionnelle</em> de la beauté</h1>
+    <p>Fantaisika vous forme aux métiers de l'onglerie, du maquillage et de l'esthétique avec des formateurs certifiés et des techniques modernes.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="sendPrompt('Quelles formations propose Fantaisika Beauty Academy ?')">Voir les formations ↗</button>
+      <button class="btn-outline">Prendre rendez-vous</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">+10</div>
+      <div class="stat-label">Années d'expérience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Diplômées formées</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Spécialités proposées</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Certifié & reconnu</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-tag">Ce que nous enseignons</div>
+    <div class="section-title">Nos formations</div>
+    <div class="section-sub">Des cursus pratiques et certifiants pour lancer ou développer votre carrière dans la beauté.</div>
+    <div class="formations-grid">
+      <div class="formation-card">
+        <div class="form-icon"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+        <h3>Onglerie</h3>
+        <p>Pose gel, acrylique, nail art et entretien des ongles naturels.</p>
+        <span class="duration-badge">4 semaines</span>
+      </div>
+      <div class="formation-card">
+        <div class="form-icon"><i class="ti ti-eye" aria-hidden="true"></i></div>
+        <h3>Maquillage</h3>
+        <p>Technique jour, soirée, mariée et maquillage scénique.</p>
+        <span class="duration-badge">6 semaines</span>
+      </div>
+      <div class="formation-card">
+        <div class="form-icon"><i class="ti ti-heart" aria-hidden="true"></i></div>
+        <h3>Soins esthétiques</h3>
+        <p>Soins du visage, épilation, soins du corps et massages.</p>
+        <span class="duration-badge">8 semaines</span>
+      </div>
+      <div class="formation-card">
+        <div class="form-icon"><i class="ti ti-scissors" aria-hidden="true"></i></div>
+        <h3>Coiffure</h3>
+        <p>Coupe, coiffage, tresses et extensions capillaires.</p>
+        <span class="duration-badge">10 semaines</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-alt">
+    <div class="section-tag">Elles nous font confiance</div>
+    <div class="section-title">Témoignages</div>
+    <div class="temoignages">
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>"Grâce à Fantaisika, j'ai pu ouvrir mon propre salon six mois après ma formation. Les formateurs sont excellents."</p>
+        <div class="avatar-row">
+          <div class="avatar">AM</div>
+          <div><strong>Aminata M.</strong><span>Promotion 2023</span></div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>"Une formation très professionnelle avec des équipements modernes. Je recommande à toutes les passionnées de beauté."</p>
+        <div class="avatar-row">
+          <div class="avatar">FD</div>
+          <div><strong>Fatou D.</strong><span>Promotion 2024</span></div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>"L'ambiance est top, les cours sont pratiques et on repart vraiment avec les compétences pour travailler."</p>
+        <div class="avatar-row">
+          <div class="avatar">RN</div>
+          <div><strong>Rokhaya N.</strong><span>Promotion 2024</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="inscription-section">
+    <div class="inscription-text">
+      <h2>Inscrivez-vous dès maintenant</h2>
+      <p>Les places sont limitées. Remplissez ce formulaire et notre équipe vous contacte sous 24h.</p>
+    </div>
+    <div class="inscription-form">
+      <input type="text" placeholder="Votre prénom et nom" />
+      <select>
+        <option value="" disabled selected>Formation souhaitée</option>
+        <option>Onglerie</option>
+        <option>Maquillage</option>
+        <option>Soins esthétiques</option>
+        <option>Coiffure</option>
+      </select>
+      <input type="text" placeholder="Téléphone / WhatsApp" />
+      <button>Envoyer ma demande →</button>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <div class="contact-item">
+      <div class="contact-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+      <div><p>Adresse</p><strong>Dakar, Sénégal</strong></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+      <div><p>WhatsApp</p><strong>Nous écrire</strong></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
+      <div><p>Horaires</p><strong>Lun–Sam · 9h–18h</strong></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+      <div><p>Certification</p><strong>Diplôme reconnu</strong></div>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 <strong>Fantaisika, Nails and Beauty Academy</strong> · Dakar, Sénégal</div>
+</div>
